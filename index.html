@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f6f2" />
+  <title>Remindly — Invoice Payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <style>
+    :root{--ink:#17251f;--muted:#77837d;--line:#e8ece7;--paper:#f5f6f2;--white:#fff;--green:#b9f36b;--green-dark:#294c32;--orange:#f4a261;--red:#e56b62;--shadow:0 18px 50px rgba(28,47,36,.07)}
+    *{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}
+    .shell{max-width:1440px;margin:auto;padding:28px 5.2vw 70px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:46px}.brand{display:flex;align-items:center;gap:11px;font:800 22px Manrope}.brand-mark{width:36px;height:36px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:var(--green-dark);font-size:20px}.top-right{display:flex;align-items:center;gap:14px}.today{font-size:12px;color:var(--muted)}.avatar{width:38px;height:38px;border-radius:50%;background:#dce9d7;display:grid;place-items:center;font-weight:700;color:#35513c}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:end;margin-bottom:35px}.eyebrow{display:flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:1.7px;font-size:10px;font-weight:700;color:#66806c;margin-bottom:16px}.eyebrow:before{content:"";width:23px;height:1px;background:#8ca58e}.hero h1{font:800 clamp(38px,5vw,66px)/1.06 Manrope;letter-spacing:-3.8px;margin:0;max-width:720px}.hero h1 .accent{color:#8ba96b}.hero p{color:var(--muted);line-height:1.7;max-width:450px;font-size:14px;margin:18px 0 0}.hero-side{display:flex;justify-content:flex-end;align-items:end;gap:10px;padding-bottom:5px}.primary{background:var(--ink);color:white;border-radius:13px;padding:14px 18px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:9px;transition:.25s}.primary:hover{background:#345440;transform:translateY(-2px);box-shadow:0 9px 22px #17251f25}.ghost{background:white;color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:13px 16px;font-size:13px;font-weight:600}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:35px 0 25px}.stat{background:white;border:1px solid var(--line);border-radius:18px;padding:20px 21px;min-height:135px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}.stat:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:32px;height:32px;border-radius:10px;background:#f2f5ef;display:grid;place-items:center;color:#52715a;font-size:17px}.stat strong{display:block;font:800 28px Manrope;letter-spacing:-1px;margin:15px 0 4px}.stat small{color:var(--muted);font-size:11px}.stat .positive{color:#4d8a53}.stat.warn .stat-icon{background:#fff1e5;color:#c87937}.stat.danger .stat-icon{background:#fff0ef;color:#d45f57}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin:38px 0 16px}.section-head h2{font:800 22px Manrope;margin:0;letter-spacing:-.8px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:12px}.filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.search{position:relative}.search i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#9aa49d}.search input{width:220px;padding:11px 12px 11px 37px;border:1px solid var(--line);background:white;border-radius:11px;outline:none;font-size:12px}.search input:focus,.field input:focus,.field select:focus{border-color:#9bbd7a;box-shadow:0 0 0 3px #b9f36b35}.filter-select{background:white;border:1px solid var(--line);padding:11px 12px;border-radius:11px;font-size:12px;color:#536057;outline:none}
+    .table-wrap{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 22px #1b2b2010}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:950px}thead{background:#fafbf8}th{text-align:left;padding:15px 17px;color:#87928a;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700;border-bottom:1px solid var(--line)}td{padding:17px;border-bottom:1px solid #f0f2ee;font-size:12px;vertical-align:middle}tbody tr{transition:background .2s}tbody tr:hover{background:#fbfcf9}tbody tr:last-child td{border-bottom:0}.invoice-id{font-weight:700;color:#31543b}.company{font-weight:700;font-size:12px}.sub{display:block;color:#9aa39c;font-size:10px;margin-top:4px}.item-name{font-weight:600}.amount{font-weight:700;white-space:nowrap}.status{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:30px;font-size:10px;font-weight:700;white-space:nowrap}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.paid{background:#eaf6e9;color:#47834b}.pending{background:#fff5df;color:#b27b27}.overdue{background:#fff0ed;color:#d45f55}.actions{display:flex;gap:6px}.icon-btn{width:30px;height:30px;border-radius:9px;background:#f5f7f3;color:#66736a;display:grid;place-items:center;transition:.2s}.icon-btn:hover{background:#e8f2df;color:#35543a}.empty{padding:45px;text-align:center;color:var(--muted);font-size:13px}
+    .bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}.info-card{background:#eaf1e5;border-radius:18px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}.info-card.dark{background:#1d3026;color:white}.info-card h3{font:700 16px Manrope;margin:0 0 7px}.info-card p{font-size:11px;line-height:1.6;margin:0;color:#738071;max-width:370px}.info-card.dark p{color:#b5c2b8}.info-icon{font-size:30px;color:#6b8b58}.info-card.dark .info-icon{color:var(--green)}
+    footer{display:flex;justify-content:space-between;color:#9aa49c;font-size:10px;margin-top:42px;padding-top:18px;border-top:1px solid var(--line)}
+    .modal-backdrop{position:fixed;inset:0;background:#12201980;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal-backdrop.show{display:flex}.modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:white;border-radius:22px;padding:27px;box-shadow:0 30px 90px #0003;animation:pop .25s ease}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.modal-head h2{font:800 22px Manrope;margin:0}.close{width:34px;height:34px;border-radius:10px;background:#f3f5f1;font-size:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#66736a}.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:12px;outline:none;font-size:12px;background:white;color:var(--ink);width:100%}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:23px}.toast{position:fixed;bottom:25px;right:25px;background:#1d3026;color:white;padding:13px 18px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);transform:translateY(20px);opacity:0;pointer-events:none;transition:.3s;z-index:30}.toast.show{opacity:1;transform:translateY(0)}
+    @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.hero-side{justify-content:flex-start}.stats{grid-template-columns:repeat(2,1fr)}.bottom-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){.shell{padding:20px 17px 45px}.topbar{margin-bottom:35px}.today{display:none}.hero h1{letter-spacing:-2.4px}.hero-side{flex-wrap:wrap}.stats{gap:9px}.stat{padding:15px;min-height:125px}.stat strong{font-size:23px}.section-head{align-items:flex-start;flex-direction:column;gap:14px}.filters{width:100%}.search{flex:1}.search input{width:100%}.filter-select{flex:1}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}footer{gap:10px;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar">
+      <div class="brand"><span class="brand-mark"><i class="ri-loop-left-line"></i></span> remindly<span style="color:#9aaa91">.</span></div>
+      <div class="top-right"><span class="today" id="today"></span><div class="avatar">A</div></div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Invoice payment workspace</div>
+        <h1 class="split-title">Stay on top.<br><span class="accent">Get paid on time.</span></h1>
+        <p>Semua invoice dalam satu tempat. Pantau pembayaran, kenali tagihan yang mendekati jatuh tempo, dan tindak lanjuti keterlambatan dengan lebih mudah.</p>
+      </div>
+      <div class="hero-side">
+        <button class="ghost" id="exportBtn"><i class="ri-download-2-line"></i> Export CSV</button>
+        <button class="primary" id="addBtn"><i class="ri-add-line"></i> Tambah invoice</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><div class="stat-top">Total invoice <span class="stat-icon"><i class="ri-file-list-3-line"></i></span></div><strong id="totalCount">—</strong><small>Seluruh invoice tercatat</small></article>
+      <article class="stat"><div class="stat-top">Total belum dibayar <span class="stat-icon"><i class="ri-wallet-3-line"></i></span></div><strong id="unpaidAmount">—</strong><small id="unpaidCount">Menunggu pembayaran</small></article>
+      <article class="stat warn"><div class="stat-top">Segera jatuh tempo <span class="stat-icon"><i class="ri-time-line"></i></span></div><strong id="dueCount">—</strong><small>Dalam 7 hari ke depan</small></article>
+      <article class="stat danger"><div class="stat-top">Terlambat <span class="stat-icon"><i class="ri-alarm-warning-line"></i></span></div><strong id="lateCount">—</strong><small>Perlu segera ditindaklanjuti</small></article>
+    </section>
+
+    <section class="section-head">
+      <div><h2>Daftar invoice</h2><p>Kelola dan perbarui status pembayaran customer.</p></div>
+      <div class="filters">
+        <div class="search"><i class="ri-search-line"></i><input id="searchInput" placeholder="Cari invoice / perusahaan..." /></div>
+        <select class="filter-select" id="statusFilter"><option value="all">Semua status</option><option value="paid">Telah dibayar</option><option value="pending">Belum dibayar</option><option value="overdue">Terlambat</option></select>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>No. invoice</th><th>Perusahaan</th><th>Barang dipesan</th><th>Qty</th><th>Tanggal invoice</th><th>Jatuh tempo</th><th>Total</th><th>Status / keterangan</th><th>Aksi</th></tr></thead>
+          <tbody id="invoiceRows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="emptyState" hidden><i class="ri-inbox-line" style="font-size:25px;display:block;margin-bottom:8px"></i>Tidak ada invoice yang cocok dengan pencarian.</div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="info-card"><div><h3>Jangan lewatkan tanggal penting</h3><p>Gunakan kolom jatuh tempo untuk memprioritaskan invoice yang perlu segera di-follow up.</p></div><i class="ri-calendar-check-line info-icon"></i></article>
+      <article class="info-card dark"><div><h3>Administrasi lebih teratur.</h3><p>Data tersimpan otomatis di browser ini. Tandai invoice sebagai lunas setelah pembayaran terkonfirmasi.</p></div><i class="ri-shield-check-line info-icon"></i></article>
+    </section>
+    <footer><span>© 2026 Remindly. Invoice management, made clearer.</span><span>Simple workflow · Better cash flow</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h2 id="modalTitle">Tambah invoice baru</h2><button class="close" id="closeModal" aria-label="Tutup"><i class="ri-close-line"></i></button></div>
+      <form id="invoiceForm">
+        <div class="form-grid">
+          <div class="field"><label for="invoiceNo">Nomor invoice *</label><input id="invoiceNo" required placeholder="INV-2026-001"></div>
+          <div class="field"><label for="company">Nama perusahaan *</label><input id="company" required placeholder="PT Maju Bersama"></div>
+          <div class="field"><label for="item">Barang yang dipesan *</label><input id="item" required placeholder="Bearing NTN NUP 312"></div>
+          <div class="field"><label for="qty">Quantity (Qty) *</label><input id="qty" required type="number" min="1" placeholder="10"></div>
+          <div class="field"><label for="invoiceDate">Tanggal invoice *</label><input id="invoiceDate" required type="date"></div>
+          <div class="field"><label for="dueDate">Tanggal jatuh tempo *</label><input id="dueDate" required type="date"></div>
+          <div class="field"><label for="amount">Total tagihan (Rp) *</label><input id="amount" required type="number" min="0" placeholder="2500000"></div>
+          <div class="field"><label for="paymentStatus">Status pembayaran</label><select id="paymentStatus"><option value="pending">Belum dibayar</option><option value="paid">Telah dibayar</option></select></div>
+          <div class="field full"><label for="notes">Keterangan / catatan</label><input id="notes" placeholder="Contoh: Menunggu konfirmasi pembayaran"></div>
+        </div>
+        <div class="modal-actions"><button type="button" class="ghost" id="cancelModal">Batal</button><button class="primary" type="submit">Simpan invoice <i class="ri-arrow-right-line"></i></button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script type="module">
+    import { animate, inView, hover } from "https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm";
+
+    const today = new Date(); today.setHours(0,0,0,0);
+    const dateISO = d => new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    document.getElementById('today').textContent = new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+
+    const sample = [
+      {id:1,no:'INV-2026-081',company:'PT Sinar Abadi',item:'Bearing NTN NUP 312',qty:12,date:'2026-11-18',due:'2026-12-05',amount:8750000,status:'pending',notes:'Customer sudah diingatkan via email'},
+      {id:2,no:'INV-2026-082',company:'CV Karya Teknik',item:'PVC-U Valve Asahi V186',qty:8,date:'2026-11-24',due:'2026-12-14',amount:4250000,status:'pending',notes:'Menunggu proses pembayaran'},
+      {id:3,no:'INV-2026-083',company:'PT Mitra Industri',item:'Transformer 380V to 110V',qty:3,date:'2026-11-25',due:'2026-12-03',amount:6300000,status:'pending',notes:'Melewati jatuh tempo, follow up segera'},
+      {id:4,no:'INV-2026-084',company:'PT Cipta Makmur',item:'Lampu BATTERN T5 28W',qty:24,date:'2026-11-27',due:'2026-12-20',amount:3120000,status:'paid',notes:'Pembayaran diterima 2 Desember'},
+      {id:5,no:'INV-2026-085',company:'UD Sumber Jaya',item:'Bearing KOYO 51414',qty:6,date:'2026-12-01',due:'2026-12-11',amount:5400000,status:'pending',notes:'Jatuh tempo dalam waktu dekat'}
+    ];
+    let invoices = JSON.parse(localStorage.getItem('remindlyInvoices') || 'null') || sample;
+    const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+    const fmtDate = s => new Date(s+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+    const dayDiff = s => Math.round((new Date(s+'T00:00:00')-today)/86400000);
+    const statusOf = inv => inv.status==='paid'?'paid':dayDiff(inv.due)<0?'overdue':'pending';
+    const statusLabel = s => s==='paid'?'Telah dibayar':s==='overdue'?'Terlambat':'Belum dibayar';
+    const save = () => localStorage.setItem('remindlyInvoices',JSON.stringify(invoices));
+    const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function render(){
+      const q=document.getElementById('searchInput').value.toLowerCase();
+      const f=document.getElementById('statusFilter').value;
+      const visible=invoices.filter(x=>(x.no+' '+x.company+' '+x.item).toLowerCase().includes(q)&&(f==='all'||statusOf(x)===f));
+      document.getElementById('invoiceRows').innerHTML=visible.map(x=>{
+        const s=statusOf(x), late=s==='overdue'?`Terlambat ${Math.abs(dayDiff(x.due))} hari`:s==='paid'?'Pembayaran diterima':dayDiff(x.due)===0?'Jatuh tempo hari ini':`Sisa ${dayDiff(x.due)} hari`;
+        return `<tr>
+          <td><span class="invoice-id">${esc(x.no)}</span></td>
+          <td><span class="company">${esc(x.company)}</span><span class="sub">Customer</span></td>
+          <td><span class="item-name">${esc(x.item)}</span></td><td>${x.qty}</td>
+          <td>${fmtDate(x.date)}</td><td>${fmtDate(x.due)}</td><td class="amount">${money(x.amount)}</td>
+          <td><span class="status ${s}">${statusLabel(s)}</span><span class="sub">${late}${x.notes?' · '+esc(x.notes):''}</span></td>
+          <td><div class="actions">${s!=='paid'?`<button class="icon-btn" title="Tandai telah dibayar" data-pay="${x.id}"><i class="ri-check-line"></i></button>`:''}<button class="icon-btn" title="Hapus invoice" data-delete="${x.id}"><i class="ri-delete-bin-line"></i></button></div></td>
+        </tr>`;
+      }).join('');
+      document.getElementById('emptyState').hidden=visible.length!==0;
+      const unpaid=invoices.filter(x=>statusOf(x)!=='paid');
+      document.getElementById('totalCount').textContent=invoices.length;
+      document.getElementById('unpaidAmount').textContent=money(unpaid.reduce((a,x)=>a+x.amount,0));
+      document.getElementById('unpaidAmount').style.fontSize=unpaid.reduce((a,x)=>a+x.amount,0)>99999999?'19px':'25px';
+      document.getElementById('unpaidCount').textContent=`${unpaid.length} invoice belum lunas`;
+      document.getElementById('dueCount').textContent=invoices.filter(x=>statusOf(x)==='pending'&&dayDiff(x.due)>=0&&dayDiff(x.due)<=7).length;
+      document.getElementById('lateCount').textContent=invoices.filter(x=>statusOf(x)==='overdue').length;
+      document.querySelectorAll('tbody tr').forEach((el,i)=>animate(el,{opacity:[0,1],y:[8,0]},{duration:.3,delay:i*.035}));
+    }
+    function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+    const backdrop=document.getElementById('modalBackdrop');
+    function openModal(){document.getElementById('invoiceForm').reset();document.getElementById('invoiceDate').value=dateISO(new Date());document.getElementById('modalTitle').textContent='Tambah invoice baru';backdrop.classList.add('show')}
+    function closeModal(){backdrop.classList.remove('show')}
+    document.getElementById('addBtn').addEventListener('click',openModal);
+    document.getElementById('closeModal').addEventListener('click',closeModal);
+    document.getElementById('cancelModal').addEventListener('click',closeModal);
+    backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+    document.getElementById('invoiceForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const v=id=>document.getElementById(id).value;
+      if(v('dueDate')<v('invoiceDate')){toast('Jatuh tempo tidak boleh sebelum tanggal invoice.');return}
+      if(invoices.some(x=>x.no.toLowerCase()===v('invoiceNo').trim().toLowerCase())){toast('Nomor invoice sudah digunakan.');return}
+      invoices.unshift({id:Date.now(),no:v('invoiceNo').trim(),company:v('company').trim(),item:v('item').trim(),qty:Number(v('qty')),date:v('invoiceDate'),due:v('dueDate'),amount:Number(v('amount')),status:v('paymentStatus'),notes:v('notes').trim()});
+      save();render();closeModal();toast('Invoice berhasil ditambahkan.');
+    });
+    document.getElementById('invoiceRows').addEventListener('click',e=>{
+      const pay=e.target.closest('[data-pay]'),del=e.target.closest('[data-delete]');
+      if(pay){const inv=invoices.find(x=>x.id===Number(pay.dataset.pay));if(inv){inv.status='paid';save();render();toast('Status invoice diperbarui menjadi lunas.')}} 
+      if(del){if(confirm('Hapus invoice ini?')){invoices=invoices.filter(x=>x.id!==Number(del.dataset.delete));save();render();toast('Invoice berhasil dihapus.')}} 
+    });
+    document.getElementById('searchInput').addEventListener('input',render);
+    document.getElementById('statusFilter').addEventListener('change',render);
+    document.getElementById('exportBtn').addEventListener('click',()=>{
+      const headers=['Nomor Invoice','Perusahaan','Barang','Qty','Tanggal Invoice','Jatuh Tempo','Total','Status','Keterangan'];
+      const rows=invoices.map(x=>[x.no,x.company,x.item,x.qty,x.date,x.due,x.amount,statusLabel(statusOf(x)),x.notes]);
+      const csv=[headers,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+      const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='remindly-invoices.csv';a.click();URL.revokeObjectURL(url);toast('Data invoice berhasil diexport.');
+    });
+
+    // Lenis smooth scrolling + GSAP ScrollTrigger synchronization
+    const lenis = new Lenis({lerp:0.09,smoothWheel:true});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(time=>lenis.raf(time*1000));
+    gsap.ticker.lagSmoothing(0);
+    gsap.registerPlugin(ScrollTrigger);
+    // Reveal headline one word at a time as it enters the viewport
+    const title=document.querySelector('.split-title');
+    const original=title.innerHTML;
+    title.innerHTML=original.replace(/([^<>\s]+)(?![^<]*>)/g,'<span class="word" style="display:inline-block;overflow:hidden"><span class="word-inner" style="display:inline-block">$1</span></span>');
+    gsap.from('.word-inner',{yPercent:115,opacity:0,duration:.8,stagger:.12,ease:'power4.out',scrollTrigger:{trigger:title,start:'top 85%'}});
+    gsap.from('.eyebrow',{opacity:0,x:-20,duration:.7,delay:.15});
+    gsap.from('.hero p,.hero-side',{opacity:0,y:20,duration:.7,stagger:.12,delay:.45});
+    inView('.stat', (element)=>{animate(element,{opacity:[0,1],y:[25,0],scale:[.97,1]},{duration:.55});});
+    hover('.primary',el=>{animate(el,{scale:1.035},{duration:.18});return()=>animate(el,{scale:1},{duration:.2})});
+    hover('.stat',el=>{animate(el,{y:-5},{duration:.2});return()=>animate(el,{y:0},{duration:.2})});
+    inView('.bottom-grid .info-card',el=>animate(el,{opacity:[0,1],y:[25,0]},{duration:.65}));
+    render();
+  </script>
+</body>
+</html>
